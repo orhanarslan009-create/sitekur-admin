@@ -1,6 +1,6 @@
             import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
             import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-            import { getFirestore, collection, doc, getDocs, addDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+            import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
             const FIREBASE_CONFIG = {"apiKey":"AIzaSyBMO_jNid-4Poit6VEkpAkecT6bAgDiH2I","authDomain":"bio-site-19adb.firebaseapp.com","projectId":"bio-site-19adb","storageBucket":"bio-site-19adb.firebasestorage.app","messagingSenderId":"13489318849","appId":"1:13489318849:android:109c9eae7557fb8fbe5d40"};
             const DATABASE_ID = "ai-studio-android-sitekur-49e7fab2-4b37-4d0d-9564-1acb1f8edc75";
@@ -113,6 +113,38 @@
                 auth = getAuth(app);
                 db = DATABASE_ID ? getFirestore(app, DATABASE_ID) : getFirestore(app);
 
+                async function ensureWebUserProfile(user) {
+                  const ref = doc(db, "users", user.uid);
+                  const snap = await getDoc(ref);
+                  const cleanName = String(user.displayName || "Site Sahibi").trim().slice(0, 80) || "Site Sahibi";
+                  const cleanEmail = String(user.email || "").trim().slice(0, 160);
+                  const rawPhoto = String(user.photoURL || "").trim();
+                  const cleanPhoto = rawPhoto.startsWith("https://") ? rawPhoto.slice(0, 500) : "";
+                  if (!snap.exists()) {
+                    await setDoc(ref, {
+                      userId: user.uid,
+                      displayName: cleanName,
+                      email: cleanEmail,
+                      photoUrl: cleanPhoto,
+                      githubUsername: "",
+                      createdAt: serverTimestamp(),
+                      updatedAt: serverTimestamp()
+                    });
+                    return true;
+                  } else {
+                    const data = snap.data() || {};
+                    const updates = {};
+                    if (!String(data.displayName || "").trim()) updates.displayName = cleanName;
+                    if (cleanEmail && cleanEmail !== String(data.email || "").trim()) updates.email = cleanEmail;
+                    if (cleanPhoto && cleanPhoto !== String(data.photoUrl || "").trim()) updates.photoUrl = cleanPhoto;
+                    if (Object.keys(updates).length > 0) {
+                      updates.updatedAt = serverTimestamp();
+                      await updateDoc(ref, updates);
+                    }
+                    return false;
+                  }
+                }
+
                 onAuthStateChanged(auth, async (user) => {
                   currentUser = user;
                   if (!user) {
@@ -128,6 +160,14 @@
                   if (user.photoURL && photoEl) {
                     photoEl.src = user.photoURL;
                     photoEl.style.display = "block";
+                  }
+                  try {
+                    const created = await ensureWebUserProfile(user);
+                    if (created) {
+                      showAlert("sitesAlert", "Hoş geldiniz! Firebase hesabınız ve profiliniz otomatik kaydedildi.", true);
+                    }
+                  } catch (profileErr) {
+                    console.warn("Otomatik profil kaydı uyarısı:", profileErr);
                   }
                   await loadMySites();
                 });
