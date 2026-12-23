@@ -1,0 +1,288 @@
+            <!DOCTYPE html>
+            <html lang="tr">
+            <head>
+              <meta charset="UTF-8">
+              <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <meta name="description" content="Tüm siteler için tek merkezi Google Sign-In yönetim portalı">
+              <meta property="og:title" content="SiteKur Ortak Admin — Ortak Admin">
+              <meta property="og:description" content="Tüm siteler için tek merkezi Google Sign-In yönetim portalı">
+              
+              <title>SiteKur Ortak Admin — Ortak Admin</title>
+              <link rel="preconnect" href="https://fonts.googleapis.com">
+              <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+              <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+              <link rel="stylesheet" href="styles.css">
+            </head>
+            <body>
+              
+              <header class="site-header">
+                <div class="container nav-wrap">
+                  <a class="brand" href="index.html">
+                    <span class="brand-mark">S</span>
+                    <span data-bind="brandName">SiteKur Ortak Admin</span>
+                  </a>
+                  <nav class="nav-links" aria-label="Ana menü">
+                    <a href="index.html">Ana Sayfa</a>
+<a href="ozellikler.html">Özellikler</a>
+<a href="fiyatlandirma.html">Fiyatlandırma</a>
+<a href="hakkimizda.html">Hakkımızda</a>
+<a href="iletisim.html">İletişim</a>
+                  </nav>
+                  <div class="nav-actions">
+                    <button class="theme-btn" type="button" aria-label="Koyu veya açık tema değiştir" title="Tema Değiştir">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    </button>
+                    <a class="nav-admin active" href="admin.html">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                      <span>Admin</span>
+                    </a>
+                    <button class="menu-btn" type="button" aria-label="Menüyü aç">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </header>
+              <main class="container">
+                <section class="section" style="padding-top:34px">
+  <div class="eyebrow"><span class="pulse-dot"></span> Tek Merkezi Yönetim Portalı — Google ile Giriş</div>
+
+  <!-- GOOGLE SIGN-IN GATE -->
+  <div id="adminAuthView" class="auth-wrap">
+    <div class="card" style="text-align:center">
+      <div class="icon-badge" style="margin:0 auto 16px">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <h2 style="font-size:26px;margin-bottom:8px">Ortak Admin Paneline Giriş</h2>
+      <p style="font-size:14px;color:var(--text-muted);margin-bottom:22px">
+        Karışıklık olmaması için her kullanıcı kendi <strong>Google hesabıyla</strong> giriş yapar. Sadece kendi sitelerinizi, fotoğraflarınızı ve özel domainlerinizi görürsünüz.
+      </p>
+      <button type="button" id="googleSignInBtn" class="google-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        <span>Google Hesabı ile Giriş Yap</span>
+      </button>
+      <div id="authAlert" class="alert-box" style="display:none;text-align:left"></div>
+      <div class="alert-box" style="margin-top:18px;font-size:12px;text-align:left;color:var(--text-muted)">
+        <strong>Güvenli Bulut İzolasyonu:</strong> Google hesabınızla doğrulama yapıldıktan sonra Cloud Firestore üzerindeki kendi <code>/users/{uid}/sites</code> alanınız açılır. Başka bir kullanıcının sitesine veya domainine erişim kapalıdır.
+      </div>
+    </div>
+  </div>
+
+  <!-- UNIFIED ADMIN DASHBOARD -->
+  <div id="adminAppView" style="display:none">
+    <div class="admin-shell">
+      <aside class="admin-side">
+        <div style="display:flex;align-items:center;gap:10px;padding:6px 8px 14px;border-bottom:1px solid var(--border);margin-bottom:10px">
+          <img id="activeUserPhoto" src="" alt="" style="width:38px;height:38px;border-radius:999px;object-fit:cover;display:none;border:1px solid var(--border-strong)">
+          <div style="min-width:0">
+            <div style="font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="activeUserName">Google Kullanıcı</div>
+            <div style="font-size:11px;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="activeUserEmail"></div>
+          </div>
+        </div>
+        <button class="admin-tab active" data-panel="panelSites">Sitelerim (Hesabım)</button>
+        <button class="admin-tab" data-panel="panelMedia">Fotoğraf & Medya Yükle</button>
+        <button class="admin-tab" data-panel="panelContent">İçerik & Özellikler</button>
+        <button class="admin-tab" data-panel="panelDomain">Özel Domain (CNAME)</button>
+        <button class="admin-tab" data-panel="panelGitHub">GitHub Sync & Token</button>
+        <hr style="border:none;border-top:1px solid var(--border);margin:12px 0">
+        <button class="admin-tab" id="logoutBtn" style="color:#f87171">Çıkış Yap</button>
+      </aside>
+
+      <div>
+        <!-- 1. User's Isolated Sites List -->
+        <div id="panelSites" class="admin-panel active">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+              <div>
+                <h2 style="font-size:26px;margin-bottom:4px">Hesabıma Ait Siteler</h2>
+                <p style="font-size:14px;color:var(--text-muted)">Yalnızca Google hesabınıza bağlı siteler burada görünür. Yönetmek istediğiniz siteyi seçin.</p>
+              </div>
+              <button type="button" class="btn btn-sm" id="createNewSiteBtn">+ Yeni Site Oluştur</button>
+            </div>
+            <div id="sitesListContainer" style="margin-top:16px"></div>
+            <div class="metrics-grid" style="margin-top:22px">
+              <div class="info-row" style="margin:0;flex-direction:column;gap:4px">
+                <span style="font-size:12px;color:var(--text-muted)">Seçili Site</span>
+                <strong id="ovBrand">SiteKur Ortak Admin</strong>
+              </div>
+              <div class="info-row" style="margin:0;flex-direction:column;gap:4px">
+                <span style="font-size:12px;color:var(--text-muted)">Bağlı Domain</span>
+                <strong class="mono" id="ovDomain">Bağlı değil</strong>
+              </div>
+              <div class="info-row" style="margin:0;flex-direction:column;gap:4px">
+                <span style="font-size:12px;color:var(--text-muted)">Durum</span>
+                <strong id="ovStatus">Hazır</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Photo & Media Uploader -->
+        <div id="panelMedia" class="admin-panel">
+          <div class="card">
+            <h2 style="font-size:26px">Fotoğraf & Galeri Yönetimi</h2>
+            <p style="font-size:14px;color:var(--text-muted)">
+              Cihazınızdan logo, kapak (hero), ekip fotoğrafı ve 6'lı galeri görselleri yükleyin. Fotoğraflar otomatik optimize edilip <strong>GitHub Sync</strong> ile doğrudan deponuzun <code>images/</code> klasörüne aktarılır.
+            </p>
+
+            <label class="field-label">Marka Logosu (images/logo.jpg)</label>
+            <input class="input-box" type="file" id="uploadLogo" accept="image/*">
+            <div class="upload-thumb-row" id="previewLogo"></div>
+
+            <label class="field-label">Ana Sayfa Kapak Fotoğrafı (images/hero.jpg)</label>
+            <input class="input-box" type="file" id="uploadHero" accept="image/*">
+            <div class="upload-thumb-row" id="previewHero"></div>
+
+            <label class="field-label">Hakkımızda / Ekip Fotoğrafı (images/about.jpg)</label>
+            <input class="input-box" type="file" id="uploadAbout" accept="image/*">
+            <div class="upload-thumb-row" id="previewAbout"></div>
+
+            <label class="field-label">Fotoğraf Galerisi (en fazla 6 adet)</label>
+            <input class="input-box" type="file" id="uploadGallery" accept="image/*" multiple>
+            <div class="upload-thumb-row" id="previewGallery"></div>
+
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" id="pushMediaGhBtn">Fotoğrafları GitHub'a Yükle</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearMediaBtn">Önizleme Önbelleğini Temizle</button>
+            </div>
+            <div id="mediaAlert" class="alert-box" style="display:none"></div>
+          </div>
+        </div>
+
+        <!-- 3. Content, Announcement Bar, WhatsApp & Theme -->
+        <div id="panelContent" class="admin-panel">
+          <div class="card">
+            <h2 style="font-size:26px">İçerik, Duyuru & İletişim Editörü</h2>
+            <p style="font-size:14px;color:var(--text-muted)">Değişiklikler doğrudan Firestore hesabınıza kaydedilir.</p>
+            <label class="field-label" for="edBrand">Marka Adı</label>
+            <input class="input-box" id="edBrand" type="text">
+            <label class="field-label" for="edTagline">Kısa Slogan</label>
+            <input class="input-box" id="edTagline" type="text">
+            <label class="field-label" for="edAnnouncement">Üst Duyuru Bandı (isteğe bağlı)</label>
+            <input class="input-box" id="edAnnouncement" type="text" placeholder="Örn. %20 Lansman İndirimi Başladı!">
+            <label class="field-label" for="edWhatsapp">WhatsApp Destek Numarası (isteğe bağlı)</label>
+            <input class="input-box mono" id="edWhatsapp" type="text" placeholder="905551234567">
+            <label class="field-label" for="edHeroTitle">Ana Sayfa Başlığı</label>
+            <input class="input-box" id="edHeroTitle" type="text">
+            <label class="field-label" for="edHeroSub">Ana Sayfa Açıklaması</label>
+            <textarea class="textarea-box" id="edHeroSub" rows="2"></textarea>
+            <label class="field-label" for="edContactEmail">İletişim E-posta</label>
+            <input class="input-box" id="edContactEmail" type="email">
+            <label class="field-label" for="edFooter">Alt Bilgi (Footer)</label>
+            <input class="input-box" id="edFooter" type="text">
+            <div class="alert-box" style="margin-top:8px;font-size:12px">
+              <strong>Sabit Marka Kuralı:</strong> Tüm sitelerin alt bilgisinde <strong>Orar TR</strong> logosu, <strong>Geliştirici: Orar TR</strong> ve <strong>www.orar.tr</strong> bağlantısı otomatik ve değiştirilemez olarak yer alır.
+            </div>
+            <label class="field-label">Vurgu Rengi</label>
+            <div class="swatch-row" id="accentSwatches">
+              <button type="button" class="swatch-btn" data-hex="#6366F1" style="background:#6366F1"></button>
+              <button type="button" class="swatch-btn" data-hex="#2563EB" style="background:#2563EB"></button>
+              <button type="button" class="swatch-btn" data-hex="#10B981" style="background:#10B981"></button>
+              <button type="button" class="swatch-btn" data-hex="#EA580C" style="background:#EA580C"></button>
+              <button type="button" class="swatch-btn" data-hex="#0284C7" style="background:#0284C7"></button>
+              <button type="button" class="swatch-btn" data-hex="#E11D48" style="background:#E11D48"></button>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" id="saveContentBtn">Buluta (Firestore) Kaydet</button>
+              <a class="btn btn-ghost btn-sm" href="index.html" target="_blank" rel="noopener">Siteyi Aç</a>
+            </div>
+            <div id="contentAlert" class="alert-box" style="display:none"></div>
+          </div>
+        </div>
+
+        <!-- 4. Custom Domain Binding (per Google Account Site) -->
+        <div id="panelDomain" class="admin-panel">
+          <div class="card">
+            <h2 style="font-size:26px">Özel Domain Bağla (CNAME)</h2>
+            <p style="font-size:14px;color:var(--text-muted)">
+              Seçili sitenize kendi alan adınızı bağlayın. Domain bilgisi Google hesabınıza kaydedilir ve tek tıkla GitHub Pages'e işlenir.
+            </p>
+            <label class="field-label" for="domainInput">Alan Adınız (https:// olmadan)</label>
+            <input class="input-box mono" id="domainInput" type="text" placeholder="markam.com veya www.markam.com">
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" id="saveDomainBtn">Domaini Firestore'a Kaydet</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="downloadCnameBtn">CNAME İndir</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="pushDomainGhBtn">GitHub Pages'e Bağla</button>
+            </div>
+            <div id="domainAlert" class="alert-box" style="display:none"></div>
+            <h3 style="margin-top:24px;font-size:16px">DNS Sağlayıcınıza Ekleyeceğiniz Kayıtlar</h3>
+            <table class="dns-table">
+              <thead><tr><th>Tip</th><th>Host</th><th>Değer / Hedef</th></tr></thead>
+              <tbody>
+                <tr><td><strong>A</strong></td><td class="mono">@</td><td class="mono">185.199.108.153</td></tr>
+                <tr><td><strong>A</strong></td><td class="mono">@</td><td class="mono">185.199.109.153</td></tr>
+                <tr><td><strong>A</strong></td><td class="mono">@</td><td class="mono">185.199.110.153</td></tr>
+                <tr><td><strong>A</strong></td><td class="mono">@</td><td class="mono">185.199.111.153</td></tr>
+                <tr><td><strong>CNAME</strong></td><td class="mono">www</td><td class="mono" id="dnsCnameTarget">kullanici.github.io</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. GitHub Sync & One-Tap Token -->
+        <div id="panelGitHub" class="admin-panel">
+          <div class="card">
+            <h2 style="font-size:26px">GitHub Sync & Tek Tıkla Token</h2>
+            <p style="font-size:14px;color:var(--text-muted)">
+              Tek tıkla izinli token alın, deponuzu girin; yüklenen fotoğraflar, <code>site-config.json</code> ve <code>CNAME</code> canlı sitenize gönderilir.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-sm" href="https://github.com/settings/tokens/new?description=SiteKur+Ortak+Admin&amp;scopes=repo,workflow" target="_blank" rel="noopener noreferrer">
+                1. Tek Tıkla GitHub Token Oluştur
+              </a>
+            </div>
+            <label class="field-label" for="ghRepoInput">GitHub Depo (kullanici/depo-adi)</label>
+            <input class="input-box mono" id="ghRepoInput" type="text" value="kullanici/sitekur-admin">
+            <label class="field-label" for="ghTokenInput">GitHub Personal Access Token (yalnızca bellekte tutulur)</label>
+            <input class="input-box mono" id="ghTokenInput" type="password" placeholder="ghp_...">
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" id="ghPushAllBtn">Tüm Ayarları, Fotoğrafları ve Domaini Gönder</button>
+            </div>
+            <div id="ghAlert" class="alert-box" style="display:none"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+              </main>
+              <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-label="Fotoğraf önizleme">
+                <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Kapat">×</button>
+                <img id="lightboxImg" src="" alt="Büyütülmüş galeri fotoğrafı">
+              </div>
+              
+              <footer>
+                <div class="container">
+                  <div class="footer-wrap">
+                    <div>
+                      © <strong data-bind="brandName">SiteKur Ortak Admin</strong> — <span data-bind="footerText">Google hesabınızla güvenli yönetim portalı.</span>
+                      <div style="font-size:12px;margin-top:4px;opacity:0.8">Yayınlayan: Orhan Arslan • Domain: <span class="mono" id="liveDomainBadge">sitekur-admin.github.io</span></div>
+                    </div>
+                    <div class="footer-links">
+                      <a href="index.html">Ana Sayfa</a>
+                      <a href="ozellikler.html">Özellikler</a>
+                      <a href="fiyatlandirma.html">Fiyatlandırma</a>
+                      <a href="hakkimizda.html">Hakkımızda</a>
+                      <a href="iletisim.html">İletişim</a>
+                      <a href="admin.html">Ortak Google Admin</a>
+                    </div>
+                  </div>
+                  <div class="orar-footer-bar" data-orar-fixed="true">
+                    <a class="orar-brand-link" href="https://www.orar.tr" target="_blank" rel="noopener noreferrer" aria-label="Orar TR — www.orar.tr">
+                      <img class="orar-logo-img" src="images/orar-tr-logo.png" alt="Orar TR logosu">
+                      <span class="orar-credit-text">
+                        <span class="orar-credit-name">Orar TR</span>
+                        <span class="orar-credit-sub">Geliştirici: Orar TR</span>
+                      </span>
+                    </a>
+                    <a class="orar-web-pill" href="https://www.orar.tr" target="_blank" rel="noopener noreferrer">www.orar.tr</a>
+                  </div>
+                </div>
+              </footer>
+              <script src="app.js" defer></script><script type="module" src="admin.js"></script>
+            </body>
+            </html>
